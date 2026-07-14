@@ -1,0 +1,23 @@
+{
+  "name": "voz-e-poder",
+  "description": "Tema editorial do Voz & Poder — Bastidores do Poder. Jornalismo político apartidário.",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Voz & Poder",
+    "email": "contato@vozepoder.com.br"
+  },
+  "keywords": ["ghost", "theme", "jornalismo", "politica"],
+  "config": {
+    "posts_per_page": 12,
+    "image_sizes": {
+      "xs": { "width": 300 },
+      "s": { "width": 600 },
+      "m": { "width": 1000 },
+      "l": { "width": 1600 }
+    }
+  }
+}

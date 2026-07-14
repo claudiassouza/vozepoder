@@ -1,0 +1,20 @@
+{{!< default}}
+
+<main class="tag-page">
+  {{#tag}}
+  <header class="tag-header">
+    <span class="tag-kicker">Editoria</span>
+    <h1 class="tag-title">{{name}}</h1>
+    {{#if description}}<p class="tag-desc">{{description}}</p>{{/if}}
+  </header>
+  {{/tag}}
+
+  <section class="stream">
+    <div class="stream-grid">
+      {{#foreach posts}}
+      {{> "card"}}
+      {{/foreach}}
+    </div>
+    {{pagination}}
+  </section>
+</main>

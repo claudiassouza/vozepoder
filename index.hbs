@@ -1,0 +1,112 @@
+{{!< default}}
+
+{{#get "posts" limit="3" as |ticker|}}
+{{#if ticker}}
+<div class="ticker">
+  <div class="ticker-track">
+    {{#foreach ticker}}
+    <a class="ticker-item" href="{{url}}">{{title}}</a>
+    {{/foreach}}
+  </div>
+</div>
+{{/if}}
+{{/get}}
+
+<main class="home">
+
+  <section class="front">
+
+    {{! ── Coluna principal: destaque ── }}
+    <div class="front-lead">
+      {{#get "posts" filter="featured:true" limit="1" as |lead|}}
+        {{#if lead}}
+          {{#foreach lead}}
+          <article>
+            {{#if primary_tag}}<a class="eyebrow" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+            <h1 class="lead-title"><a href="{{url}}">{{title}}</a></h1>
+            {{#if custom_excerpt}}<p class="lead-excerpt">{{custom_excerpt}}</p>{{else}}<p class="lead-excerpt">{{excerpt words="42"}}</p>{{/if}}
+            <div class="byline">
+              {{#if primary_author}}Por {{primary_author.name}} · {{/if}}{{date format="D MMM YYYY"}} · {{reading_time}}
+            </div>
+            {{#if feature_image}}
+            <a href="{{url}}" class="lead-image">
+              <img src="{{img_url feature_image size="l"}}" alt="{{title}}" loading="eager" />
+            </a>
+            {{/if}}
+          </article>
+          {{/foreach}}
+        {{else}}
+          {{#foreach posts limit="1"}}
+          <article>
+            {{#if primary_tag}}<a class="eyebrow" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+            <h1 class="lead-title"><a href="{{url}}">{{title}}</a></h1>
+            <p class="lead-excerpt">{{excerpt words="42"}}</p>
+            <div class="byline">{{#if primary_author}}Por {{primary_author.name}} · {{/if}}{{date format="D MMM YYYY"}} · {{reading_time}}</div>
+          </article>
+          {{/foreach}}
+        {{/if}}
+      {{/get}}
+    </div>
+
+    {{! ── Coluna do meio: Opinião & Influência ── }}
+    <div class="front-opiniao">
+      <span class="col-title">Opinião &amp; Influência</span>
+      {{#get "posts" filter="tag:opiniao" limit="3" as |op|}}
+        {{#if op}}
+          {{#foreach op}}
+          <article class="opiniao-item">
+            <span class="eyebrow eyebrow-opiniao">Opinião</span>
+            <h3 class="opiniao-title"><a href="{{url}}">{{title}}</a></h3>
+            {{#if primary_author}}
+            <span class="opiniao-author">{{primary_author.name}}{{#if primary_author.bio}} — <em>{{primary_author.bio}}</em>{{/if}}</span>
+            {{/if}}
+          </article>
+          {{/foreach}}
+        {{else}}
+          <p class="col-empty">Os artigos de opinião aparecem aqui. Publique um post com a tag <strong>Opinião</strong>.</p>
+        {{/if}}
+      {{/get}}
+    </div>
+
+    {{! ── Coluna da direita: Pulso em Tempo Real ── }}
+    <div class="front-pulso">
+      <span class="col-title col-title-pulso"><i class="pulse-dot"></i>Pulso em Tempo Real</span>
+      {{#get "posts" filter="tag:pulso" limit="5" as |pulso|}}
+        {{#if pulso}}
+          {{#foreach pulso}}
+          <article class="pulso-item">
+            <span class="pulso-time">{{date format="HH:mm"}}</span>
+            <a class="pulso-title" href="{{url}}">{{title}}</a>
+          </article>
+          {{/foreach}}
+        {{else}}
+          <p class="col-empty">As notas rápidas aparecem aqui. Publique posts curtos com a tag <strong>Pulso</strong>.</p>
+        {{/if}}
+      {{/get}}
+    </div>
+
+  </section>
+
+  {{! ── Grid de matérias recentes ── }}
+  <section class="stream">
+    <div class="stream-rule"><span>Últimas análises</span></div>
+    <div class="stream-grid">
+      {{#foreach posts}}
+      {{> "card"}}
+      {{/foreach}}
+    </div>
+    {{pagination}}
+  </section>
+
+  {{! ── Faixa de assinatura ── }}
+  {{#if @site.members_enabled}}
+  <section class="subscribe-band">
+    <div class="subscribe-inner">
+      <h2 class="subscribe-title">Análise política sem filtro partidário</h2>
+      <p class="subscribe-text">Receba as análises do Voz &amp; Poder por e-mail. Dados verificados, contexto e nenhuma manchete vazia.</p>
+      <a class="subscribe-btn" href="#/portal/signup" data-portal="signup">Assinar gratuitamente</a>
+    </div>
+  </section>
+  {{/if}}
+
+</main>

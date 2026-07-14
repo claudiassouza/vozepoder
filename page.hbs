@@ -1,0 +1,19 @@
+{{!< default}}
+
+{{#post}}
+<main class="article-page">
+  <article class="article {{post_class}}">
+    <header class="article-header">
+      <h1 class="article-title">{{title}}</h1>
+    </header>
+    {{#if feature_image}}
+    <figure class="article-figure">
+      <img src="{{img_url feature_image size="l"}}" alt="{{title}}" />
+    </figure>
+    {{/if}}
+    <div class="article-content gh-content">
+      {{content}}
+    </div>
+  </article>
+</main>
+{{/post}}
